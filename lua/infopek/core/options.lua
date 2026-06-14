@@ -1,0 +1,71 @@
+vim.cmd("let g:netrw_liststyle = 3")
+
+local opt = vim.opt
+
+opt.relativenumber = true
+opt.number = true
+
+-- tabs / indentation
+opt.tabstop = 4
+opt.shiftwidth = 4
+opt.softtabstop = 4
+opt.expandtab = true
+opt.autoindent = true
+opt.smartindent = true
+opt.copyindent = true
+opt.preserveindent = true
+opt.list = true
+opt.listchars = { trail = "•", tab = "  " }
+
+opt.wrap = false
+
+opt.ignorecase = true
+opt.smartcase = true
+
+opt.cursorline = true
+
+opt.termguicolors = true
+opt.background = "dark"
+opt.signcolumn = "yes"
+
+local function apply_whitespace_highlight()
+	vim.api.nvim_set_hl(0, "Whitespace", { fg = "#8a8a8a" })
+end
+
+apply_whitespace_highlight()
+vim.api.nvim_create_autocmd("ColorScheme", {
+	callback = apply_whitespace_highlight,
+})
+
+opt.backspace = "indent,eol,start"
+
+opt.clipboard:append("unnamedplus")
+
+opt.splitright = true
+opt.splitbelow = true
+
+opt.foldmethod = "marker"
+opt.foldmarker = "#pragma region,#pragma endregion"
+
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function(args)
+		local bo = vim.bo[args.buf]
+		bo.autoindent = true
+		bo.smartindent = true
+		bo.copyindent = true
+		bo.preserveindent = true
+	end,
+})
+
+vim.filetype.add({
+	extension = {
+		gd = "gdscript",
+		gdshader = "gdshader",
+		gdshaderinc = "gdshaderinc",
+		tres = "gdresource",
+		tscn = "gdresource",
+	},
+	filename = {
+		["project.godot"] = "godot",
+	},
+})
